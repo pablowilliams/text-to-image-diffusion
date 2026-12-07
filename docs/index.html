@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text-to-image diffusion</title><style>
+:root { --bg:#ffffff; --panel:#f6f6f6; --line:#e2e2e2; --ink:#191919; --muted:#666666;
+        --s1:#257de0; --s2:#f47230; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#191919; --panel:#222222; --line:#383838; --ink:#efefef; --muted:#9c9c9c;
+          --s1:#338ced; --s2:#e76624; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+       font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+main { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
+h1 { font-size:28px; margin:0 0 6px; letter-spacing:-0.01em; }
+h2 { font-size:17px; margin:40px 0 12px; }
+p, li { color:var(--ink); }
+.lede { color:var(--muted); margin:0 0 20px; max-width:70ch; }
+.links a { color:var(--s1); margin-right:16px; text-decoration:none; font-weight:600; }
+.hero { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin:28px 0 8px; }
+.hero .num { font-size:56px; font-weight:700; line-height:1; letter-spacing:-0.02em; }
+.hero .lbl { color:var(--muted); }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:20px 0; }
+.tile { background:var(--panel); border-radius:8px; padding:14px 16px; }
+.tile .v { font-size:22px; font-weight:700; }
+.tile .k { color:var(--muted); font-size:13px; }
+.legend { display:flex; gap:18px; font-size:13px; color:var(--muted); margin:0 0 10px; }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+.bars { display:grid; grid-template-columns:190px 1fr; gap:6px 12px; align-items:center; }
+.bars .name { font-size:14px; text-align:right; color:var(--ink); }
+.track { display:flex; flex-direction:column; gap:2px; }
+.bar { display:flex; align-items:center; gap:8px; height:16px; }
+.bar span.fill { display:block; height:100%; border-radius:0 4px 4px 0; min-width:2px; }
+.bar span.fill:hover { filter:brightness(1.12); }
+.bar span.val { font-size:12px; color:var(--ink); font-variant-numeric:tabular-nums; }
+details { margin:12px 0 0; font-size:14px; }
+summary { cursor:pointer; color:var(--muted); }
+table { border-collapse:collapse; margin:10px 0; font-size:14px; font-variant-numeric:tabular-nums; }
+th, td { padding:5px 12px; border-bottom:1px solid var(--line); text-align:right; }
+th:first-child, td:first-child { text-align:left; }
+th { color:var(--muted); font-weight:600; }
+figure { margin:16px 0; }
+figure img { max-width:100%; border-radius:6px; image-rendering:pixelated; display:block; }
+figcaption { color:var(--muted); font-size:13px; margin-top:6px; }
+.note { background:var(--panel); border-left:3px solid var(--s1); padding:12px 16px; border-radius:4px; }
+footer { margin-top:48px; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+svg text { fill:var(--muted); font-size:12px; }
+</style></head>
+<body><main>
+<h1>Text-to-image diffusion</h1>
+<p class="lede">Type a word, get a picture. A DDPM with classifier-free guidance, written from scratch and trained on Fashion-MNIST, graded by an independent classifier.</p>
+<p class="links"><a href="https://github.com/pablowilliams/text-to-image-diffusion">Code on GitHub</a><a href="https://github.com/pablowilliams/text-to-image-diffusion#readme">README</a><a href="results.json">results.json</a></p>
+<div class="hero"><span class="num">98.3%</span><span class="lbl">of generated images that an independent classifier labels as the word you typed (guidance w = 3, 1,000 images)</span></div><div class="tiles"><div class="tile"><div class="v">92.83%</div><div class="k">the classifier's own accuracy on real test photos</div></div><div class="tile"><div class="v">10.3%</div><div class="k">pure noise, the floor</div></div><div class="tile"><div class="v">10</div><div class="k">words it understands</div></div><div class="tile"><div class="v">400</div><div class="k">denoising steps</div></div></div><h2>Prompt adherence by guidance strength</h2><div class="bars"><div class="name">Pure noise (floor)</div><div class="track"><div class="bar" title="Pure noise (floor) · Judge agrees with the prompt: 10.3%"><span class="fill" style="width:10.30%;background:var(--s1)"></span><span class="val">10.3%</span></div></div><div class="name">w = 0, no guidance</div><div class="track"><div class="bar" title="w = 0, no guidance · Judge agrees with the prompt: 78.9%"><span class="fill" style="width:78.90%;background:var(--s1)"></span><span class="val">78.9%</span></div></div><div class="name">w = 1</div><div class="track"><div class="bar" title="w = 1 · Judge agrees with the prompt: 95.3%"><span class="fill" style="width:95.30%;background:var(--s1)"></span><span class="val">95.3%</span></div></div><div class="name">w = 3</div><div class="track"><div class="bar" title="w = 3 · Judge agrees with the prompt: 98.3%"><span class="fill" style="width:98.30%;background:var(--s1)"></span><span class="val">98.3%</span></div></div></div><details><summary>Show as table</summary><table><tr><th></th><th>Judge agrees with the prompt</th></tr><tr><td>Pure noise (floor)</td><td>10.3%</td></tr><tr><td>w = 0, no guidance</td><td>78.9%</td></tr><tr><td>w = 1</td><td>95.3%</td></tr><tr><td>w = 3</td><td>98.3%</td></tr></table></details><details><summary>By word and guidance strength</summary><table><tr><th>Word</th><th>w = 0</th><th>w = 1</th><th>w = 3</th></tr><tr><td>t-shirt</td><td>74%</td><td>98%</td><td>100%</td></tr><tr><td>trouser</td><td>89%</td><td>99%</td><td>100%</td></tr><tr><td>pullover</td><td>53%</td><td>89%</td><td>100%</td></tr><tr><td>dress</td><td>80%</td><td>99%</td><td>100%</td></tr><tr><td>coat</td><td>67%</td><td>94%</td><td>100%</td></tr><tr><td>sandal</td><td>90%</td><td>100%</td><td>100%</td></tr><tr><td>shirt</td><td>66%</td><td>77%</td><td>83%</td></tr><tr><td>sneaker</td><td>83%</td><td>98%</td><td>100%</td></tr><tr><td>bag</td><td>88%</td><td>100%</td><td>100%</td></tr><tr><td>boot</td><td>99%</td><td>99%</td><td>100%</td></tr></table></details><p>Classifier-free guidance pushes each step away from what the model would draw unprompted and towards the prompt. Adherence rises with guidance; variety falls.</p><h2>Samples</h2><figure><img src="grid_all_words.png" alt="One row per word at w = 3: t-shirt, trouser, pullover, dress, coat, sandal, shirt, sneaker, bag, boot."><figcaption>One row per word at w = 3: t-shirt, trouser, pullover, dress, coat, sandal, shirt, sneaker, bag, boot.</figcaption></figure><figure><img src="noise_to_image.png" alt="From static to garment, step by step."><figcaption>From static to garment, step by step.</figcaption></figure>
+<footer>Every figure on this page is read from <a href="results.json">results.json</a>, written by the
+training script; nothing is typed by hand. Data: Fashion-MNIST (Xiao, Rasul &amp; Vollgraf, 2017, MIT licence).</footer>
+</main></body></html>
